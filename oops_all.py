@@ -245,4 +245,134 @@ book2.apply_discount(50)
 book3 = Book("Power of great thoughts","Brahmah Kumari",400)
 book3.display_book()
 book3.apply_discount(30)     
+
+        
+# 8. Hospital Management – Multilevel Inheritance
+# Create three classes:
+# - Person: Store name and age.
+# - Doctor: Inherit from Person and add specialization.
+# - Surgeon: Inherit from Doctor and add operation experience.
+# Display all information using methods.
+
+class Person:
+    
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+class Doctor(Person):
+    
+    def __init__(self, name, age,specialization):
+        super().__init__(name, age)
+    
+        self.specialization =  specialization
+        
+    
+class surgon(Doctor):
+    
+    def __init__(self, name, age, specialization, exprience):
+        super().__init__(name, age,specialization)
+        self.exprience = exprience
+            
+    def display(self):
+        print("name :",self.name)
+        print("age:", self.age)
+        print("surgary exprience:", self.exprience)  
+        print("Specialization",self.specialization)      
+
+patient = surgon("Vaish", 22, "Dentist", 5)
+
+patient.display()
+
+
+# 9. Employee Access – Encapsulation and Inheritance
+# Create a parent class Employee with:
+# - Private variable __salary.
+# - Constructor to initialize employee details.
+# - Method get_salary() to access salary.
+# - Method set_salary() to update salary with validation.
+# Create a child class Developer that inherits from Employee and adds a programming language variable.
+# Display developer information and salary.
+class Employee:
+    
+    def __init__(self, salary):
+        self.__salary = salary
+
+    def get_salary(self):
+        return self.__salary
+
+    def set_salary(self, salary):
+        if salary > 0:
+            self.__salary = salary
+            print("Salary updated successfully")
+        else:
+            print("Invalid salary")
+
+
+class Developer(Employee):
+
+    def __init__(self, salary, programming_lang):
+        self.programming_lang = programming_lang
+        super().__init__(salary)
+
+    def display_details(self):
+        print("SALARY:", self.get_salary())
+        print("Programming Language:", self.programming_lang)
+
+
+emp1 = Developer(45000, "Python")
+
+emp1.display_details()
+
+emp1.set_salary(50000)
+
+emp1.display_details()         
+        
+# 10. Food Ordering System – All-in-One OOP
+# Create an abstract class FoodOrder.
+
+# Requirements:
+# 1. Create an abstract method calculate_bill().
+# 2. Create a child class PizzaOrder.
+# 3. Create a child class BurgerOrder.
+# 4. Use constructors to initialize food quantity and price.
+# 5. Implement calculate_bill() differently in both child classes.
+# 6. Use encapsulation for the order quantity.
+# 7. Create objects for both food types.
+# 8. Display the final bill.
+
+class FoodOrder:
+    
+    @abstractmethod
+    def calculate_bill(self):
+        pass
+    
+class pizzaOrder:
+             
+    def __init__(self,quantity,price):
+        self.quantity = quantity
+        self.price = price
+        
+    def calculate_bill(self):
+        print("total payment of pizza :", self.quantity * self.price) 
+        
+class BurgerOrder:
+    
+    def __init__(self,quantity,price):
+        self.quantity = quantity
+        self.price = price
+            
+    def calculate_bill(self):
+        print("total payment of burger :", self.quantity * self.price) 
+        
+customer = pizzaOrder(2,200)
+customer.calculate_bill()  
+                
+    
+        
+    
+        
+        
+    
+
   
