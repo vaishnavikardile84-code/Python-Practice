@@ -1,56 +1,56 @@
-# # Q1. ZeroDivisionError
-# # Ask the user to enter two numbers and divide them.
-# # Handle division by zero.
+# Q1. ZeroDivisionError
+# Ask the user to enter two numbers and divide them.
+# Handle division by zero.
 
-# print("Starting")
-# try:
-#     num1 = int(input("Enter num 1 :"))
-#     num2 = int(input("Enter num 2 :"))
+print("Starting")
+try:
+    num1 = int(input("Enter num 1 :"))
+    num2 = int(input("Enter num 2 :"))
 
-#     div = num1 / num2 
-#     print(div)
+    div = num1 / num2 
+    print(div)
     
-# except ZeroDivisionError:
-#     print("You can not divide value by zero")
+except ZeroDivisionError:
+    print("You can not divide value by zero")
     
-# finally :
-#     print("Program executed succesfully")    
+finally :
+    print("Program executed succesfully")    
 
 
-# # Q2. ValueError
-# # Ask the user to enter their age and convert it into an integer.
-# # Handle invalid input.
+# Q2. ValueError
+# Ask the user to enter their age and convert it into an integer.
+# Handle invalid input.
 
-# print("Star")
-# try :
-#     age = int(input("Enter your age :"))
+print("Star")
+try :
+    age = int(input("Enter your age :"))
     
-#     print(age)
+    print(age)
     
-# except ValueError :
-#     print("Enter a int value ")
+except ValueError :
+    print("Enter a int value ")
     
-# finally:
-#     print("Program exceted successfully")
+finally:
+    print("Program exceted successfully")
 
-# # Q3. IndexError
-# # Create a list of 5 fruits.
-# # Ask the user to enter an index and display the fruit.
-# # Handle an invalid index.
-# print( "start ")
-# try:
-#     fruits = ["mango", "banana", "Apple", "Coconut","Orange"]
+# Q3. IndexError
+# Create a list of 5 fruits.
+# Ask the user to enter an index and display the fruit.
+# Handle an invalid index.
+print( "start ")
+try:
+    fruits = ["mango", "banana", "Apple", "Coconut","Orange"]
 
-#     idx = int(input("Enter a index "))
+    print("index ",fruits[3])
 
-# except IndexError:
-#     print("Enter Valid index")
+except IndexError:
+    print("Enter Valid index")
     
-# else:
-#     print(idx)
+else:
+    print("printing index")
     
-# finally:
-#     print("Program Excuted")    
+finally:
+    print("Program Excuted")    
      
 
 
@@ -59,15 +59,18 @@
 # Ask the user to enter a key and display its value.
 # Handle a key that does not exist.
 
-# try:
-#     dict = {"name" : "vaish", "age" : 22 , "roll_no" : 122 }
+try:
+    student = {"name" : "vaish", "age" : 22 , "roll_no" : 122 }
 
-#     key = input("Enter a key ", dict.keys())
+    key = input("Enter a key ")
+    
+    print(student[key])
 
-#     print(key)
-
-# except ValueError:
-#     print("Enter existing key")
+except KeyError:
+    print("Enter existing key")
+    
+finally:
+    print("Program executed.")    
 
 # Q5. TypeError
 # Create a program that tries to add an integer and a string.
@@ -93,12 +96,15 @@ finally :
 # Handle the error if the file does not exist.
 
 try:
+    file = open("data.txt" , "r")
+    print(file.read())  
     
     
-except : 
-    
-    
+except FileNotFoundError :
+    print("File is not found") 
+     
 finally :
+    print("Program Executed")
     
            
 
@@ -115,7 +121,9 @@ except AttributeError:
  
 else:
     print("appended element at the end")    
-        
+     
+finally :
+    print("Program Executed")        
 
 # Q8. NameError
 # Try to print a variable that has not been declared.
@@ -138,8 +146,8 @@ finally:
 # Handle the exception.
 
 try:
-    import abcd
-    print(abcd)
+    from math import unknown_function
+    print(unknown_function)
 
 except ImportError:
     print("Invalid Import module")
