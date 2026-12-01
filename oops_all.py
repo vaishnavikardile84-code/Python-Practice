@@ -340,39 +340,39 @@ emp1.display_details()
 # 6. Use encapsulation for the order quantity.
 # 7. Create objects for both food types.
 # 8. Display the final bill.
+from abc import ABC, abstractmethod
 
-class FoodOrder:
-    
+class FoodOrder(ABC):
+
     @abstractmethod
     def calculate_bill(self):
         pass
-    
-class pizzaOrder:
-             
-    def __init__(self,quantity,price):
-        self.quantity = quantity
-        self.price = price
-        
-    def calculate_bill(self):
-        print("total payment of pizza :", self.quantity * self.price) 
-        
-class BurgerOrder:
-    
-    def __init__(self,quantity,price):
-        self.quantity = quantity
-        self.price = price
-            
-    def calculate_bill(self):
-        print("total payment of burger :", self.quantity * self.price) 
-        
-customer = pizzaOrder(2,200)
-customer.calculate_bill()  
-                
-    
-        
-    
-        
-        
-    
 
-  
+
+class PizzaOrder(FoodOrder):
+
+    def __init__(self, quantity, price):
+        self.__quantity = quantity
+        self.price = price
+
+    def calculate_bill(self):
+        return self.__quantity * self.price
+
+
+class BurgerOrder(FoodOrder):
+
+    def __init__(self, quantity, price):
+        self.__quantity = quantity
+        self.price = price
+
+    def calculate_bill(self):
+        return self.__quantity * self.price
+
+
+# Creating objects
+
+customer1 = PizzaOrder(2, 200)
+customer2 = BurgerOrder(3, 100)
+
+print("Total payment of Pizza:", customer1.calculate_bill())
+print("Total payment of Burger:", customer2.calculate_bill())
