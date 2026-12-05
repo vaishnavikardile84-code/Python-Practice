@@ -213,9 +213,6 @@ marks.clear()
 print("Original:", marks)
 print("Backup:", t_marks)
 
-# **Methods covered:**
-# `keys()`, `values()`, `items()`, `get()`, `update()`, `pop()`, `popitem()`, `clear()`, `copy()`, `setdefault()`, `fromkeys()`.
-
 # # 4. SET – 10 Questions
 
 # Remember: Sets store unique elements and are unordered.
