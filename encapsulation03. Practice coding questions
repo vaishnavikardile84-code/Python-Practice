@@ -1,0 +1,25 @@
+8. Practice coding questions
+Write a class for each problem. Use at least one private-style attribute and public methods to read or update the
+data. Add suitable validation wherever required.
+1. Create a Student class with a private name and private marks. Add methods to display the details and update
+marks. Marks must be between 0 and 100.
+2. Create a BankAccount class with a private balance. Add deposit(), withdraw() and check_balance() methods.
+Reject zero or negative transaction amounts.
+3. Create an Employee class with private employee_id and salary. Add getter methods and a setter that accepts
+only a positive salary.
+4. Create a Mobile class with a private password. Add methods to verify the password and change it only when the
+old password is correct.
+5. Create a Car class with private speed. Add accelerate() and brake() methods. Speed must never become
+negative and must not exceed 180.
+6. Create a Product class with private name and price. Use @property to read the price and a setter to reject a
+price less than or equal to zero.
+Python OOP • Encapsulation Page 12
+7. Create a LibraryBook class with a private availability status. Add issue_book() and return_book() methods. A
+book cannot be issued twice without being returned.
+8. Create a Wallet class with private balance. Add add_money() and spend_money() methods. Spending must not
+exceed the available balance.
+9. Create an ElectricityBill class with private units. Add a setter that rejects negative units and a method to
+calculate the bill using your own slab rates.
+10. Create a ShoppingCart class with a private total and private item count. Add methods to add an item, remove
+an item and display the cart summary. Do not allow the total or item count to become negative.
+9. Interview questions

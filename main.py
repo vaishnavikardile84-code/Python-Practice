@@ -1,7 +1,6 @@
-from EmpMangProject.emp_name import name
-from EmpMangProject.emp_salary import salary
+from test import addition , multiplication
 
-from BankProject import deposite , balance
+addition(3,7)
+multiplication(1,2)
 
-deposite(400)
-balance()
+

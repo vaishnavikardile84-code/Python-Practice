@@ -25,7 +25,6 @@ print("smallest",min(li))
 print("Second smallest : ",li[1])
 
 #     "2. Find Second Smallest: Find the second-smallest element from a list without using sort() or min().",
-
     
 li = [ 2,12,9 ,8, 10]
 
@@ -40,11 +39,11 @@ for i in li:
         smallest = i
         
 print("Second largest : ", smallest)
-print("Largest : ", largest)                
+print("Largest : ", largest) 
 
 #     "3. Move Zeros to the End: Move all zeros to the end of a list without changing the order of other elements.",
 
-li = [ 12,56,0,23,2,0,12]
+li = [12,56,0,23,2,0,12]
 
 li1 = []
 li2 = []
@@ -61,12 +60,11 @@ print(li1 + li2)
 
 li = [12,23,11,12,32,10]
 
-
 r = li[-2:] + li[:4]
 print(r)        
         
-
-#     "5. Given two lists, create three lists containing common elements, elements unique to the first list, and elements unique to the second list.",
+#"5. Given two lists, create three lists containing common elements, elements unique to the first list, and 
+# elements unique to the second list.",
 
 li1 = [ 23,21,12,22,21,32]
 li2 = [ 32,22,21,43,32,22]
@@ -79,7 +77,6 @@ print("Unique from first", unique1)
 
 unique2 = set(li2) - set(li1)
 print("Unique from first", unique2)
-
 
 #     "6. Flatten a Nested List: Convert a nested list into a single list. Example: [[1, 2], [3, 4], [5, 6]] -> [1, 2, 3, 4, 5, 6].",
 list = [[1, 2], [3, 4], [5, 6]]
@@ -189,11 +186,19 @@ for i in t:
 
         visited.append(i)
         print(i, "appears", count, "times")
-            
         
 #     "13. Find Index Positions: Find all index positions of a particular element in a tuple without using index().",
 
+t = (12,21,13,14,15)
+
+for i in t:
+    print(t.index(i))
+
 #     "14. Remove an Element: Remove a particular element from a tuple and create a new tuple without converting it into a list.",
+
+t = (12,45,64,2,11)
+
+
 
 #     "15. Merge Tuples Without Duplicates: Merge two tuples and create a new tuple containing only unique elements while preserving order.",
 
