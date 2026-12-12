@@ -194,28 +194,131 @@ t = (12,21,13,14,15)
 for i in t:
     print(t.index(i))
 
-#     "14. Remove an Element: Remove a particular element from a tuple and create a new tuple without converting it into a list.",
+#"14. Remove an Element: Remove a particular element from a tuple and create a new tuple without converting it into a list.",
 
 t = (12,45,64,2,11)
 
+t3 = (t[0:2] + t[3:5])
+print(t3)
 
+#"15. Merge Tuples Without Duplicates: Merge two tuples and create a new tuple containing only unique elements while preserving order.",
 
-#     "15. Merge Tuples Without Duplicates: Merge two tuples and create a new tuple containing only unique elements while preserving order.",
+tup1 = (12,23,34,45,56)
+tup2 = (21,23,14,25,56)
+
+tup3 = []
+
+for i in tup1:
+    if i not in tup3:
+        tup3.append(i)
+for j in tup2:
+    if j not in tup3:
+        tup3.append(j)
+        
+print(tuple(tup3))        
 
 #     "16. Nested Tuple Searching: Given a nested tuple, find a particular element and display its position.",
+tup = (12, 23, 34, (23, 34, 56, 22))
 
-#     "17. Sort a Tuple of Tuples: Sort a tuple of tuples based on the second element of each inner tuple.",
+found = False
 
-#     "18. Tuple Unpacking: Given a tuple containing student details, unpack values into separate variables. Use extended unpacking.",
+for index, values in enumerate(tup):
+    if isinstance(values, tuple):
+        for indexs, value in enumerate(values):
+            if value == 56:
+                print("Element found:", value)
+                print("Outer index:", index)
+                print("Inner index:", indexs)
+                found = True
+
+if not found:
+    print("Not found")
+
+# #     "17. Sort a Tuple of Tuples: Sort a tuple of tuples based on the second element of each inner tuple.",
+
+# tup = ((23,45), (23,42), (23,35), (46,89))
+
+# for i in range(len(tup)):
+#     for j in range(i + 1, len(tup)):
+#         if tup[i][1] > tup[j][1]:
+#             tup[i], tup[j] = tup[j], tup[i]
+
+# print(tuple(tup))
+    
+#     "18. Tuple Unpacking: Given a tuple containing student
+# details, unpack values into separate variables. Use extended unpacking.",
+
+tup = (12,23,234,456,54,5)
+
+first , *middle , last = tup
+
+print(first)
+print(*middle)
+print(last)
 
 #     "19. Find Common Elements: Find common elements between three tuples without using sets.",
 
-#     "20. Student Records System: Store student ID, name, age, and marks in tuples. Find the highest scorer, calculate average marks, and search students using ID.",
+tup1 = (12,23,34,34)
+tup2 = (34,53,23,12)
+tup3 = (12,34,23,11,12)
 
+tup4 = []
 
+for i in tup1:
+    for j in tup2:
+        for k in tup3:
+            if i == j == k:
+                if i not in tup4:
+                    tup4.append(i)
+tup4 = tuple(tup4)                    
+print(tup4)
+    
+#     "20. Student Records System: Store student ID, name, age, and marks in tuples.
+# Find the highest scorer, calculate average marks, and search students using ID.",
+
+tup1 = (121, 'vaish',22, 84,)
+tup2= ( 122, 'rani' , 23 , 85)
+tup3= (123,'yogita' , 24,89)
+
+t = (tup1 ,tup2 , tup3)
+
+highest = 0
+for i in t:
+
+    if i[3] > highest:
+        highest= i[3] 
+                
+print("srudent name :",i[1])
+print("heighest marks :", highest)
+
+count = 0
+total = 0  
+      
+for i in t:
+
+    total = total + i[3]
+    count = count + 1
+    
+avg = total / count
+
+print("Average:", avg)     
+
+# id = int(input("Enter a id : "))
+for i in t:
+    if i[0] == id:
+        print("name of student : ",i[1]) 
+            
 #     # SET QUESTIONS (21-30)
 
-#     "21. Remove Duplicates: Remove duplicates from a list using a set and convert the result back into a list.",
+#"21. Remove Duplicates: Remove duplicates from a list using a set and convert the result back into a list.",
+
+# t = (12, 45, 16, 78, 12, 99)
+
+# t1 = set(t)
+# my_list = list(t1)
+
+# print(my_list)
+
 
 #     "22. Find Common Elements: Find common elements between three sets using set operations.",
 
