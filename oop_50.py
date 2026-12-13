@@ -242,11 +242,231 @@ cat1 = Cat()
 
 dog1.sound()
 cat1.sound()                  
+   
+#Create a Shape parent class with an area() method, and Circle and Rectangle child classes that inherit from it and calculate their respective areas.  
+   
+class Shape:
+    def area(self):
+        print("Calculating area")
+
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        result = 3.14 * self.radius * self.radius
+        print("Circle area:", result)
+
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        result = self.length * self.width
+        print("Rectangle area:", result)
+
+
+circle1 = Circle(5)
+rectangle1 = Rectangle(10, 5)
+
+circle1.area()
+rectangle1.area()
+
+# Create a Payment parent class with a pay() method, and CreditCard and UPI child classes that override pay() with different payment messages.
+       
+class Payment:
+    def pay(self):
+        print("Payment") 
+                         
+class credit_Card(Payment):
+    def pay(self):
+        print("Paying by credit card...")
         
+class UPI(Payment):
+    def pay(self):
+        print("Paying with UPI...")
+obj = credit_Card()
+obj2 = UPI()
+obj.pay() 
+obj2.pay()       
         
+# Create a Vehicle parent class with a start() method, and Car and Bike child classes
+# that override start() to display different starting messages.
+    
+class Vehical:
+    def start(self):
+        print("starting...") 
+class Car(Vehical):
+    def start(self):
+        print("Starting car...")
+class Bike(Vehical):        
+    def start(self):
+        print("Starting bike...")
         
+car1 = Car()
+car1.start()
+
+bike = Bike()
+bike.start() 
+
+# Create a Book class with a pages attribute and overload
+# the + operator using __add__() to add the page counts of two Book objects. 
+    
+class Book:
+    def __init__(self, pages):
+        self.pages = pages
+
+    def __add__(self, other):
+        return self.pages + other.pages
+
+b1 = Book(120)
+b2 = Book(100)
+
+result = b1 + b2
+print("Total pages:", result)     
+
+# Create a Money class with an attribute amount.
+# 1. Create two objects: m1 = Money(500) and m2 = Money(300).
+# 2. Define the __add__() method.
+# 3. Use m1 + m2 to add their amounts.
+# 4. Print the total amount.  
+            
+    
+# class Money():
+    
+#     def __init__(self, amount):
+#         self.amount = amount
         
+#     def __add__(self, other):
+#         return self.amount + self.other
+    
+# m1 = Money(250)
+# m2 = Money(500)
+
+# print(m1 + m2)
         
+class Calculator:
+    
+    def add(self, a = 0 , b= 0 , c = 0):
+        self.a = a
+        self.b = b
+        self.c = c
+        
+        return a + b + c
+    
+cal = Calculator()
+print(cal.add(1,2,3))  
+
+class Calculator2:
+    
+    def add(self, * args):
+        total = 0
+        for i in args:
+            total = total + i
+        return total
+
+obj = Calculator()
+print("Total :",obj.add(12,12,12))            
+        
+# Create two classes, Dog and Cat. Both classes should have a sound() method.
+# Create a function make_sound() that accepts an object and calls its sound() method.
+
+class Dog:
+    def sound(self):
+        print("barkss..bhuu bhuu bhuu bhooooo....")
+    
+class Cat:
+    def sound(self):
+        print("Meoww , meowww meowwwwwwwwwww...")
+        
+s1 = Dog()
+s2 = Cat()
+        
+def make_sound(obj):
+    obj.sound()
+
+make_sound(s1)
+make_sound(s2)  
+    
+
+# Question 21/50: Create an abstract class Shape using ABC and @abstractmethod,
+# define an abstract method area(),
+# then create a Circle child class that implements area()
+# to calculate the area using its radius.           
+        
+from abc import ABC , abstractmethod
+
+class Shape(ABC):
+    
+    @abstractmethod 
+    def area(self, r):
+        pass  
+          
+class Circle(Shape):
+    def area(self, r):
+        print("area :", 3.14 * r * r) 
+        
+s1 = Circle()
+s1.area(3)               
+ 
+# Create an abstract class Payment with an abstract method pay(). Create two child classes,
+# UPIPayment and CardPayment, and implement pay() differently in each class.                        
+               
+from abc import ABC ,abstractmethod 
+
+class Payment(ABC):
+    @abstractmethod
+    def pay():
+        pass
+    
+class UPI_payment(Payment):
+    def pay(self):
+        print("Paying by UPI...")
+        
+class CardPayment(Payment):
+    def pay(self):
+        print("Paying by Card..")       
+    
+p1 = UPI_payment()
+p1.pay()  
+
+p2 = CardPayment()
+p2.pay()
+
+# reate an abstract class Employee with abstract methods calculate_salary() and display_details().
+# Create a child class FullTimeEmployee that implements both methods
+# and calculates salary using basic salary and bonus.
+      
+from abc import ABC ,abstractmethod
+
+class Employee(ABC):
+    
+    @abstractmethod
+    def calculate_Salary():
+        pass
+    
+    @abstractmethod
+    def display_details():
+        pass
+    
+class FullTime(Employee):
+    
+    def calculate_Salary(self,salary , bonus):
+        return salary + bonus
+        
+    def display_details():
+        pass   
+emp1 = Employee()
+emp1.calculate_Salary(45000,5000)
+            
+            
+              
+    
+              
+                
         
         
         
