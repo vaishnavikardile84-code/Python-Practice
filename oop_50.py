@@ -436,7 +436,7 @@ p1.pay()
 p2 = CardPayment()
 p2.pay()
 
-# reate an abstract class Employee with abstract methods calculate_salary() and display_details().
+# create an abstract class Employee with abstract methods calculate_salary() and display_details().
 # Create a child class FullTimeEmployee that implements both methods
 # and calculates salary using basic salary and bonus.
       
@@ -445,24 +445,208 @@ from abc import ABC ,abstractmethod
 class Employee(ABC):
     
     @abstractmethod
-    def calculate_Salary():
+    def calculate_salary(self):
         pass
     
     @abstractmethod
-    def display_details():
+    def display_details(self):
         pass
     
-class FullTime(Employee):
+class FullTimeEmployee(Employee):
     
-    def calculate_Salary(self,salary , bonus):
-        return salary + bonus
+    def __init__(self, name, salary, bonus):
+        self.name = name
+        self.salary = salary
+        self.bonus = bonus
         
-    def display_details():
-        pass   
-emp1 = Employee()
-emp1.calculate_Salary(45000,5000)
+    def calculate_salary(self):
+        return self.salary + self.bonus
+    
+    def display_details(self):
+        print("Employee name:", self.name)
+        print("Basic salary:", self.salary)
+        print("Bonus:", self.bonus)
+        print("Total salary:", self.calculate_salary())    
+       
+emp1 = FullTimeEmployee('vaish',45000,5000)
+emp1.calculate_salary()
+emp1.display_details()
+
+# Create an abstract class Appliance with an abstract method turn_on().
+# Create child classes Fan and WashingMachine, and implement turn_on()
+# differently in each.
             
+from abc import ABC , abstractmethod
+
+class Application(ABC):
+    @abstractmethod
+    def turn_on(self):
+        pass
+class Fan(Application):
+    
+    def turn_on(self):
+        print("Fan turning on...")
+  
+class Washing_Machine(Application):
+    def turn_on(self):
+        print("Turning on Washing machine...")
+        
+obj1 = Fan()
+obj1.turn_on()
+
+obj2 = Washing_Machine()
+obj2.turn_on()
+                         
+# Create an abstract class Database with an abstract method connect().
+# Create child classes MySQL and PostgreSQL and implement connect() differently in each.
+
+from abc import ABC , abstractmethod
+
+class Database(ABC):
+    @abstractmethod
+    def connect(self):
+        pass
+    
+class Mysql(Database):
+    def connect(self):
+        print("Connecting mysql..")
+        
+class PostgreSQL(Database):
+    def connect(self):
+        print("Connecting Poatgre...")
+    
+device = PostgreSQL()
+device.connect()
+
+device2 = Mysql()
+device2.connect()
+
+# Create an abstract class Notification with an abstract method send().
+# Create child classes EmailNotification and SMSNotification, and implement send() differently in each.
+
+from abc import ABC , abstractmethod
+
+class Notification(ABC):
+    @abstractmethod
+    def send(self):
+        pass
+        
+class EmailNotification(Notification):
+
+    def send(self):
+        print("Sending email notification..")
+
+class SMSNotification(Notification):
+    def send(self):
+        print("Sending sms notification...")
+        
+        
+a = SMSNotification()
+a.send()
+
+b = EmailNotification()
+b.send()   
+
+# Create an abstract class Employee with abstract methods calculate_salary() and work().
+# Add a normal method company_policy() that displays a common company policy.
+# Create child classes Developer and Manager with different salary calculations and work descriptions.
+# Create objects of both classes and demonstrate all three methods.
+
+from abc import ABC , abstractmethod
+
+class Employee(ABC):
+    @abstractmethod
+    
+    def calculate_salary(self):
+        pass
+    @abstractmethod
+    
+    def work(self):
+        pass
+    
+    def company_policy(self):
+        print("No work from home only work from office")
+    
+class Developer(Employee):
+    
+    def calculate_salary(self, salary):
+        self.salary = salary
+        print("Salary of developer is :" , salary)
+        
+    def work(self, working):
+        self.working = working
+        print("Working profession :", working) 
+        
+class Manager(Employee):
+    def calculate_salary(self,salary):
+        self.salary = salary
+        print("Salary of Employee :", salary)
+        
+    def work(self, working):
+        self.working = working
+        print("Manager", working)
+        
+developer1 = Developer()
+developer1.work('Python developer')
+developer1.calculate_salary(50000)
+developer1.company_policy()
+        
+        
+developer2 = Manager()
+developer2.work('Security')
+developer2.calculate_salary(78000)   
+developer2.company_policy()     
+                   
+# Create an abstract class Vehicle with a constructor that stores brand and model, and an abstract method start().
+# Create Car and Bike child classes that use super() to initialize the parent attributes and implement start() differently.
+# Create objects of both classes and display their brand, model, and start behaviour.       
+ 
+from abc import ABC , abstractmethod 
+ 
+class Vehical(ABC):
+    def __init__(self,brand , model):
+        self.brand = brand
+        self.model = model
+        
+    @abstractmethod
+    def start(self):
+        pass
+    
+class Car(Vehical):
+    
+    def __init__(self, brand, model):
+        super().__init__(brand, model)
+        
+    def start(self):
+        print("Starting car....!")
+        print("Brand of car", self.brand)
+        print("Model of car : ", self.model)
             
+class Bike(Vehical):
+    def __init__(self, brand, model):
+        super().__init__(brand, model)
+        
+    def start(self):
+        print("Brand of bike", self.brand)
+        print("Model of bike : ", self.model)
+        print("Bike is starting...!")
+        
+maruti = Car('maruti','cv')  
+maruti.start()
+
+ktm = Bike('ktm','suv')
+ktm.start()      
+                
+            
+        
+            
+
+     
+                    
+    
+            
+    
+                
               
     
               
