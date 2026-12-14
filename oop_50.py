@@ -635,29 +635,116 @@ maruti = Car('maruti','cv')
 maruti.start()
 
 ktm = Bike('ktm','suv')
-ktm.start()      
-                
-            
+ktm.start()  
+             
+
+# Question 29/50 – Abstraction
+# Create an abstract class Notification with:
+
+# A constructor that stores recipient.
+# An abstract method send_notification().
+# A normal method display_recipient().
+# Create two child classes:
+
+# EmailNotification
+# WhatsAppNotification
+# Implement send_notification() differently in both child classes.
+# Create objects and demonstrate all methods. 
+
+from abc import ABC, abstractmethod
+
+class Notification(ABC):
+    def __init__(self, recipient):
+        self.recipient = recipient
         
+    @abstractmethod
+    def send_notification(self):
+        pass
+    
+    def display_recipient(self):
+        pass
+
+class EmailNotification(Notification):
+    
+    def __init__(self, recipient):
+        super().__init__(recipient)       
+    
+    def send_notification(self):
+        print("Sending notification on Email")
+        
+    def display_recipient(self):
+        print("recipient :", self.recipient)
+
+class WhatsappNotification(Notification):
+    
+    def __init__(self, recipient):
+        super().__init__(recipient)
+    
+    def send_notification(self):
+        print("Notifying whatsapp")
+    
+    def display_recipient(self):
+        print("Displaying recipient:",self.recipient)  
+        
+Device = EmailNotification("vaishnavi@gmail.com")
+Device.send_notification()
+Device.display_recipient()
+
+Device2 = WhatsappNotification("Atharv : Sent you message")
+Device2.send_notification()
+Device2.display_recipient()          
             
+# **Q31/50:** Create an abstract `Payment` class with `amount`, abstract method `process_payment()`,
+# and concrete method `display_amount()`. Create `CreditCardPayment`, `UPIPayment`,
+# and `NetBankingPayment` child classes with different payment implementations, then
+# demonstrate polymorphism using a list and loop.     
+
+from abc import ABC , abstractmethod
+
+class Payment(ABC):
+    def __init__(self,amount):
+        self.amount = amount
+    
+    @abstractmethod
+    def process_payment(self):
+        pass
+    
+    def display_amount(self):
+        print("displaying amount :", self.amount)
+    
+class CreditCardPayment(Payment):
+
+    def process_payment(self):
+        print("Credit Card Payment..." , self.amount)
+        
+class UPI_Payment(Payment):
+    
+    def process_payment(self):
+        print("Paying amount through UPI payment...", self.amount)       
+
+        
+class NetBankingPayment(Payment):
+    def process_payment(self):
+        print("Paying amount through NetBanking payment...", self.amount)       
+      
+pay = CreditCardPayment(500)
+
+pay1 = UPI_Payment(500)
+pay1.process_payment()
+
+pay2 = NetBankingPayment(500)
+pay2.process_payment()
+
+paid = [ pay , pay1 , pay2 ]
+
+for payment in paid:
+    payment.display_amount()
+    payment.process_payment()
+    print("----------------------------")
+
+
 
      
-                    
-    
-            
-    
-                
-              
-    
-              
-                
-        
-        
-        
-        
-        
-                   
-        
-       
-                 
-        
+
+
+  
