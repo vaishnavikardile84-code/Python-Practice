@@ -742,8 +742,6 @@ for payment in paid:
     payment.process_payment()
     print("----------------------------")
 
-
-
      
 
 
