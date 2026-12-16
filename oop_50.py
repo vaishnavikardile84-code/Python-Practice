@@ -638,7 +638,7 @@ ktm = Bike('ktm','suv')
 ktm.start()  
              
 
-# Question 29/50 – Abstraction
+# Question 29/– Abstraction
 # Create an abstract class Notification with:
 
 # A constructor that stores recipient.
@@ -694,7 +694,7 @@ Device2 = WhatsappNotification("Atharv : Sent you message")
 Device2.send_notification()
 Device2.display_recipient()          
             
-# **Q31/50:** Create an abstract `Payment` class with `amount`, abstract method `process_payment()`,
+# **Q31/:** Create an abstract `Payment` class with `amount`, abstract method `process_payment()`,
 # and concrete method `display_amount()`. Create `CreditCardPayment`, `UPIPayment`,
 # and `NetBankingPayment` child classes with different payment implementations, then
 # demonstrate polymorphism using a list and loop.     
@@ -742,7 +742,91 @@ for payment in paid:
     payment.process_payment()
     print("----------------------------")
 
-     
+# Q32/ – Abstraction + Inheritance
+# Create an abstract class Employee with a constructor storing name and salary, an abstract method calculate_salary(), and a concrete method display_details(). Create FullTimeEmployee and PartTimeEmployee child classes that calculate salary differently based on their working arrangements. Demonstrate both classes using objects. 💪
 
 
-  
+from abc import ABC, abstractmethod
+
+class Employee(ABC):
+    
+    def __init__(self, name ,salary ):
+        self.name= name     
+        self.salary = salary
+        
+    @abstractmethod
+    def calculate_salary(self):    
+        pass
+    
+    def display_details(self):
+        print("Name :", self.name)
+    
+class FullTimeEmployee(Employee):
+        
+    def calculate_salary(self): 
+            print("salary :", self.salary)               
+            
+class PartTimeEmployee(Employee):
+    def __init__(self, name, salary, rate , hour):
+        super().__init__(name, salary, )
+        self.rate = rate
+        self.hour = hour
+        
+    def calculate_salary(self): 
+            print("salary :", self.rate * self.hour)               
+            
+emp1 = FullTimeEmployee('Vaish',55000)             
+emp1.calculate_salary()
+emp1.display_details()  
+
+emp2 = PartTimeEmployee('atharv', 50000, 9 , 100)
+emp2.calculate_salary()
+emp2.display_details()          
+        
+
+# Q33/ – Abstraction + Real-world Scenario
+# Create an abstract class Database with a constructor storing database_name, an abstract method connect(), and a concrete method display_database(). Create MySQLDatabase and MongoDBDatabase child classes that implement connect() differently, then create objects and demonstrate all methods.
+
+from abc import ABC, abstractmethod
+
+class Database(ABC):
+    def __init__(self, db_name):
+        self.db_name = db_name
+        
+    @abstractmethod
+    def connect(self):
+        pass
+        
+    def display_databases(self):
+        print("database:", self.db_name)
+        
+class MySQLDataBase(Database):
+    def __init__(self, db_name, ):
+        super().__init__(db_name)
+    
+    def connect(self):
+        print("Connector")
+        
+    def display_databases(self):
+        print("db_name :", self.db_name)    
+        
+class MongoDbDatabases(Database):
+    
+    def connect(self):
+        print("conecting")  
+        
+    def display_databases(self):
+        print("database name : ", self.db_name)
+
+data =  MySQLDataBase('sql')
+data.connect()
+data.display_databases()
+
+data2 = MongoDbDatabases('postgreys')
+data2.connect()
+data2.display_databases()
+
+
+                     
+        
+        

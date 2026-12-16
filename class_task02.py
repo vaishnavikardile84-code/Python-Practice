@@ -28,7 +28,7 @@ for i in numbers:
     if i > largest :
         largest = second_largest
         largest = i
-    elif i < largest and i != largest :
+    elif i > largest and i != largest :
         second_largest = i
 print("largest is :",second_largest)
 
@@ -187,6 +187,7 @@ class BankAccount:
             print("Deposit successful")
         else:
             print("Enter a valid amount")
+
 
     def withdraw_amount(self, amount):
         if amount <= 0:

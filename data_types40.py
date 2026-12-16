@@ -79,11 +79,11 @@ unique2 = set(li2) - set(li1)
 print("Unique from first", unique2)
 
 #     "6. Flatten a Nested List: Convert a nested list into a single list. Example: [[1, 2], [3, 4], [5, 6]] -> [1, 2, 3, 4, 5, 6].",
-list = [[1, 2], [3, 4], [5, 6]]
+li = [[1, 2], [3, 4], [5, 6]]
 
 new = []
 
-for i in list:
+for i in li:
     new.extend(i)
 print(new)    
 
@@ -312,32 +312,120 @@ for i in t:
 
 #"21. Remove Duplicates: Remove duplicates from a list using a set and convert the result back into a list.",
 
-# t = (12, 45, 16, 78, 12, 99)
+t = (12, 45, 16, 78, 12, 99)
 
-# t1 = set(t)
-# my_list = list(t1)
+t = set(t)
+t = list(t)
+print(t)
 
-# print(my_list)
+#"22. Find Common Elements: Find common elements between three sets using set operations.",
 
+set1 = {12, 23, 34, 45, 56}
+set2 = {23, 34, 56, 67, 78}
+set3 = {11, 23, 34, 89, 56}
 
-#     "22. Find Common Elements: Find common elements between three sets using set operations.",
+common = set1 & set2 & set3
+print(common)
 
 #     "23. Find Unique Elements: Find elements that exist in the first set but not in the second set.",
 
+print(set1 - set2)
+
 #     "24. Symmetric Difference: Find elements that exist in either of two sets but not in both. Solve using an operator and a method.",
+
+print(set1 ^ set2)
 
 #     "25. Check Subset and Superset: Check whether one set is a subset or superset of another set.",
 
+print(set2.issubset(set1))
+print(set1.issuperset(set2))
+
 #     "26. Remove Common Elements: Remove all common elements between two sets and display the remaining elements separately.",
 
-#     "27. Find Missing Values: Given a set containing numbers from 1 to N with some missing values, find all missing numbers.",
+set1 = {12, 23, 34, 45, 56}
+set2 = {23, 34, 56, 67, 78}
 
-#     "28. Set Operations on Multiple Sets: Given three sets, find elements common to all three, common to exactly two, and unique to each set.",
+print(set1 - set2)
+print(set2 - set1 )
 
-#     "29. Unique Characters: Accept a string and find all unique characters using a set. Also count the number of unique characters.",
+#"27. Find Missing Values: Given a set containing numbers from 1 to N with some missing values, find all missing numbers.",
 
-#     "30. College Course Registration: Given three students' registered courses, find courses common to all, registered by at least two, registered by only one, and all unique courses.",
+numbers = {1, 2, 4, 6, 7, 9, 10}
+N = 10
 
+sets = set()
+
+for i in range(1,N +1):
+    if i not in numbers:
+        sets.add(i)
+print(sets)
+
+#     "28. Set Operations on Multiple Sets: Given three sets,
+# find elements common to all three, common to exactly two,
+# and unique to each set.",
+
+set1 = {10, 20, 30, 40, 50}
+set2 = {20, 30, 60, 70, 80}
+set3 = {20, 30, 40, 90, 100}
+
+# 1. Common to all three sets
+common_all = set1 & set2 & set3
+print("Common to all:", common_all)
+
+# 2. Common to exactly two sets
+common_two = ((set1 & set2) |(set2 & set3) |(set1 & set3)) - common_all
+
+print("Common to exactly two:", common_two)
+
+# 3. Unique to set1
+unique1 = set1 - (set2 | set3)
+print("Unique to set1:", unique1)
+
+# 4. Unique to set2
+unique2 = set2 - (set1 | set3)
+print("Unique to set2:", unique2)
+
+# 5. Unique to set3
+unique3 = set3 - (set1 | set2)
+print("Unique to set3:", unique3)
+
+#"29.Accept a string and 
+# find all unique characters using a set.
+# Also count the number of unique characters.",
+
+name = input("Enter a name : ")
+
+unique = set()
+
+for char in name:
+    if char not in unique:
+        unique.add(char)
+        
+print("Unique elements are : ",unique)        
+print("Count is :", len(unique))       
+            
+#"30. Given three students' 
+# registered courses, find courses common to all, registered
+# by at least two, registered by only one, and all unique courses.",
+
+student1 = {"Python", "SQL", "Power BI", "Excel"}
+student2 = {"Python", "SQL", "Tableau", "Excel"}
+student3 = {"Python", "Java", "SQL", "Power BI"}
+
+common_courses = (student1 & student2 & student3)
+print("Common courses :", common_courses)
+
+common_course = (student1 & student2) | (student3 & student2) | (student1 & student3)
+print("reg y only one stud Common courses :", common_course)
+
+unique_course1 = student1 - (student2 | student3)
+print("unique course of student1 :", unique_course1)
+
+unique_course2 = student2 - (student3 | student1)
+print("unique course of student1 :", unique_course2)
+
+unique_course3 = student3 - (student2 | student1)
+print("unique course of student1 :", unique_course3)
 
 #     # DICTIONARY QUESTIONS (31-40)
 
