@@ -1,0 +1,25 @@
+Practise Questions base on if else : 
+
+
+1. Write a program to check whether a number is positive.
+2. Write a program to check whether a number is even or odd.
+3. Write a program to check whether a person is eligible to vote based on age.
+4. Write a program to find the greater of two numbers.
+5. Write a program to check whether a number is divisible by 5.
+6. Write a program to check whether a number is positive, negative, or zero.
+7. Write a program to check whether a character is a vowel or consonant.
+8. Write a program to check whether a student has passed or failed. Passing marks are 40.
+9. Write a program to check whether a given year is a leap year.
+10. Write a program to check whether a number is divisible by both 3 and 7.
+
+
+11. Write a program to find the greatest among three numbers.
+12. Write a program to display a grade based on marks: 90 and above A+, 80–89 A, 70–79 B, 60–69 C, 40–59 D, and below 40 Fail.
+13. Write a program to check whether a number is divisible by 2, divisible by 3, divisible by both, or divisible by neither.
+14. Write a program to check whether a character is uppercase, lowercase, a digit, or a special character.
+15. Write a program to calculate a discount: 20% for purchases of ₹5,000 or more, 10% for purchases of ₹2,000 or more, otherwise no discount.
+16. Write a program to check whether a person is eligible for a job based on age (at least 21) and qualification (graduate).
+17. Write a program to check whether three given sides form a valid triangle.
+18. Write a program to identify a triangle as equilateral, isosceles, or scalene after validating its sides.
+19. Write a program to calculate an electricity bill using these slabs: first 100 units at ₹5 per unit and additional units at ₹8 per unit.
+20. Write a program to check whether a number lies within the range 1 to 100, inclusive.
