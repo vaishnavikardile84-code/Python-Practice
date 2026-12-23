@@ -135,7 +135,7 @@ credit_score = 750
 
 print(salary >= 50000 and credit_score >= 750)
 
-# **Q10. Internship Selection — Advanced 🔥**
+# **Q10. Internship Selection — Advanced **
 # A company selects a student if:
 
 # * Age is **18 or older**
