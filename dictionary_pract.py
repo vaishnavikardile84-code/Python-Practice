@@ -86,7 +86,7 @@ print(student.items())
 # 4. Check whether "course" exists.
 print("course" in student)
 # 5. Use setdefault() to add "city": "Pune".
-print(student.setdefault("city" : "pune"))
+print(student.setdefault("city : pune"))
 # 6. Use setdefault() again on "name" with another value.
 # 7. Observe whether the original name changes.
 
@@ -227,3 +227,8 @@ students = {
 # ==========================================
 # END OF DICTIONARY PRACTICE
 # ==========================================
+# 
+# 
+a = [10, 20, 30]
+
+print(id(a))

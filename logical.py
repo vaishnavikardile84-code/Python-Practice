@@ -32,8 +32,19 @@ else:
        
 
 # # 4. Armstrong Number: Check whether a given number is an Armstrong number.
+n = 513
+tmp = n
+arms = 0
 
-
+while tmp > 0:     
+    digit = tmp % 10
+    cube = digit * 3
+    arm = arm + cube
+    tmp = tmp // 10
+if n == arm:
+    print("Armnstrong")
+else:
+    print("Not")
 
 # # 5. Fibonacci Series: Print the Fibonacci series up to N terms.
 
